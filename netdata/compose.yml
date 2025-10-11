@@ -1,0 +1,37 @@
+services:
+  netdata:
+    image: netdata/netdata:latest
+    container_name: netdata
+    hostname: pi-host
+    restart: unless-stopped
+    cap_add:
+      - SYS_PTRACE
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /etc/os-release:/host/etc/os-release:ro
+      
+      - netdata-config:/etc/netdata
+      - netdata-cache:/var/cache/netdata
+      - netdata-lib:/var/lib/netdata
+
+    networks:
+      - traefik_portainer_default
+    labels:
+      - "traefik.enable=true"
+
+      - "traefik.http.routers.netdata.entrypoints=web"
+      - "traefik.http.routers.netdata.rule=Host(`netdata.internal`)"
+      - "traefik.http.services.netdata.loadbalancer.server.port=19999"
+
+networks:
+  traefik_portainer_default:
+    external: true
+
+volumes:
+  netdata-config:
+  netdata-cache:
+  netdata-lib:
