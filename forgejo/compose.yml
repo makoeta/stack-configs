@@ -27,4 +27,4 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.git.entrypoints=web"
       - "traefik.http.routers.git.rule=Host(`git.internal`)"
-      - "traefik.http.services.git.loadbalancer.server.port=3001"
+      - "traefik.http.services.git.loadbalancer.server.port=3000"
