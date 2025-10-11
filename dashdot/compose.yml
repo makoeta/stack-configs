@@ -1,6 +1,7 @@
 services:
   dash:
     image: mauricenino/dashdot:latest
+    container_name: dashdot
     restart: unless-stopped
     privileged: true
     volumes:
@@ -9,4 +10,4 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.monitor.entrypoints=web"
       - "traefik.http.routers.monitor.rule=Host(`monitor.internal`)"
-      - "traefik.http.services.monitor.loadbalancer.server.port=19999"
+      - "traefik.http.services.monitor.loadbalancer.server.port=3001"
