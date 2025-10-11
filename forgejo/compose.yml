@@ -1,0 +1,25 @@
+networks:
+  forgejo:
+    external: false
+  traefik_portainer_default:
+    external: true
+
+services:
+  server:
+    image: codeberg.org/forgejo/forgejo:12
+    container_name: forgejo
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    restart: always
+    networks:
+      - forgejo
+      - traefik_portainer_default
+    volumes:
+      - ./forgejo:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+      - ./app.ini:/data/gitea/conf/app.ini
+    ports:
+      - '3000:3000'
+      - '222:22'
