@@ -11,3 +11,9 @@ services:
       - "traefik.http.routers.monitor.entrypoints=web"
       - "traefik.http.routers.monitor.rule=Host(`monitor.internal`)"
       - "traefik.http.services.monitor.loadbalancer.server.port=3001"
+    networks:
+      - traefik_portainer_default
+
+networks:
+  traefik_portainer_default:
+    external: true
