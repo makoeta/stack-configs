@@ -8,7 +8,7 @@ services:
     volumes:
       - "./data:/opt/app/backend/data"
       - "./data/images:/opt/app/frontend/public/img"
-      - "${PWD}/config.yaml:/opt/app/config.yaml"
+      - "./pingvin-share/config.yaml:/opt/app/config.yaml"
     networks:
       - traefik_portainer_default
     labels:
@@ -16,7 +16,6 @@ services:
       - "traefik.http.routers.share.entrypoints=web"
       - "traefik.http.routers.share.rule=Host(`share.internal`)"
       - "traefik.http.services.share.loadbalancer.server.port=3000"
-    command: ["sudo", "cat", "/opt/app/config.yaml"]
 
 
 networks:
