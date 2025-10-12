@@ -31,6 +31,8 @@ services:
       - /srv/dev-disk-by-label-Files/config/projectsend/mariadb:/var/lib/mysql #Database Volume Goes Here
       - /etc/timezone:/etc/timezone:ro #This is for TimeZone
     restart: unless-stopped
+    networks:
+      - traefik_portainer_default
 
 networks:
   traefik_portainer_default:
