@@ -8,7 +8,7 @@ services:
     volumes:
       - "./data:/opt/app/backend/data"
       - "./data/images:/opt/app/frontend/public/img"
-      - "config.yaml:/opt/app/config.yaml"
+      - "./pingvin-share/config.yaml:/opt/app/config.yaml"
     networks:
       - traefik_portainer_default
     labels:
