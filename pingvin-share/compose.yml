@@ -1,0 +1,24 @@
+services:
+  pingvin-share:
+    image: stonith404/pingvin-share
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      - TRUST_PROXY=true
+    volumes:
+      - "./data:/opt/app/backend/data"
+      - "./data/images:/opt/app/frontend/public/img"
+    networks:
+      - traefik_portainer_default
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.share.entrypoints=web"
+      - "traefik.http.routers.share.rule=Host(`share.internal`)"
+      - "traefik.http.services.share.loadbalancer.server.port=3000"
+
+
+networks:
+  traefik_portainer_default:
+    external: true
+
