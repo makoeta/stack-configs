@@ -4,7 +4,7 @@
   <br/><br/>
   <img src="./images/portainer_compose_logo.png" width="160" alt="Mafl" src=""/>
   <br/><br/>
-  <b><a href="https://www.portainer.io/">Portainer</a></b> | <b><a href="https://www.docker.com/">Docker</a></b>
+  <b><a href="https://www.portainer.io/" target="_blank">Portainer</a></b> | <b><a href="https://www.docker.com/" target="_blank">Docker</a></b>
   <br/><br/>
 </p>
 
