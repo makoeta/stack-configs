@@ -19,22 +19,21 @@ services:
       - "traefik.http.routers.share.rule=Host(`share.internal`)"
       - "traefik.http.services.share.loadbalancer.server.port=80"
     restart: unless-stopped
-
-  sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: sqlserver
+    
+  db:
+    image: mariadb
+    container_name: mariadb-projectsend
     environment:
-      - ACCEPT_EULA=Y
-      - MSSQL_SA_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
     volumes:
-      - sqlserverdata:/var/opt/mssql
+      - /srv/dev-disk-by-label-Files/config/projectsend/mariadb:/var/lib/mysql
+    restart: unless-stopped
     networks:
       - traefik_portainer_default
 
-
-volumes:
-  sqlserverdata:
-    
 networks:
   traefik_portainer_default:
     external: true
