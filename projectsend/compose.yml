@@ -1,0 +1,23 @@
+services:
+  projectsend:
+    image: lscr.io/linuxserver/projectsend:latest
+    container_name: projectsend
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - ./config:/config
+      - ./data:/data
+    restart: unless-stopped
+    networks:
+      - traefik_portainer_default
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.share.entrypoints=web"
+      - "traefik.http.routers.share.rule=Host(`share.internal`)"
+      - "traefik.http.services.share.loadbalancer.server.port=80"
+
+networks:
+  traefik_portainer_default:
+    external: true
