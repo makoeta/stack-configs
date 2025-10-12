@@ -1,20 +1,16 @@
-version: '3.8'
-
 services:
   projectsend:
-    image: lscr.io/linuxserver/projectsend:latest
+    image: linuxserver/projectsend
     container_name: projectsend
-    restart: unless-stopped
     environment:
-      PUID: 1000
-      PGID: 1000
-      TZ: Europe/Berlin
+      - PUID=998
+      - PGID=100
+      - TZ=America/Denver
+      - MAX_UPLOAD=5000
     volumes:
-      - ./config:/config
-      - ./data:/data
-    depends_on:
-      db:
-        condition: service_started
+      - /srv/dev-disk-by-label-Files/config/ProjectSend:/config #Config Volume Goes Here
+      - /srv/dev-disk-by-label-Files/ProjectSend:/data #File Storage Volume Goes Here
+      - /etc/timezone:/etc/timezone:ro #This is for TimeZone
     networks:
       - traefik_portainer_default
     labels:
@@ -22,25 +18,19 @@ services:
       - "traefik.http.routers.share.entrypoints=web"
       - "traefik.http.routers.share.rule=Host(`share.internal`)"
       - "traefik.http.services.share.loadbalancer.server.port=80"
-
-  db:
-    image: mariadb:10.5
-    container_name: projectsend_db
     restart: unless-stopped
+  db:
+    image: mariadb
+    container_name: mariadb-projectsend
     environment:
-      - MYSQL_ROOT_PASSWORD=projectsend
-      - MYSQL_DATABASE=projectsend
-      - MYSQL_USER=projectsend
-      - MYSQL_PASSWORD=projectsend
+      MYSQL_ROOT_PASSWORD: projectsend
+      MYSQL_DATABASE: projectsend
+      MYSQL_USER: projectsend
+      MYSQL_PASSWORD: projectsend
     volumes:
-      - ./db_data:/var/lib/mysql
-    networks:
-      - traefik_portainer_default
-
-volumes:
-  config:
-  data:
-  db_data:
+      - /srv/dev-disk-by-label-Files/config/projectsend/mariadb:/var/lib/mysql #Database Volume Goes Here
+      - /etc/timezone:/etc/timezone:ro #This is for TimeZone
+    restart: unless-stopped
 
 networks:
   traefik_portainer_default:
