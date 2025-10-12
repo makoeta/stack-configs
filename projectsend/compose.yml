@@ -17,7 +17,6 @@ services:
         condition: service_started
     networks:
       - traefik_portainer_default
-      - projectsend_internal_net
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.share.entrypoints=web"
@@ -36,7 +35,7 @@ services:
     volumes:
       - ./db_data:/var/lib/mysql
     networks:
-      - projectsend_internal_net
+      - traefik_portainer_default
 
 volumes:
   config:
@@ -46,5 +45,3 @@ volumes:
 networks:
   traefik_portainer_default:
     external: true
-  projectsend_internal_net:
-    driver: bridge
