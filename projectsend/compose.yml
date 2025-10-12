@@ -25,11 +25,6 @@ services:
     image: mariadb:10.5
     volumes:
       - /opt/mariadb_data:/var/lib/mysql
-    environment:
-      MYSQL_ROOT_PASSWORD: password
-      MYSQL_DATABASE: projectsend
-      MYSQL_USER: projectsend
-      MYSQL_PASSWORD: projectsend
 
 networks:
   traefik_portainer_default:
