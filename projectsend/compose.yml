@@ -17,8 +17,6 @@ services:
       - "traefik.http.routers.share.entrypoints=web"
       - "traefik.http.routers.share.rule=Host(`share.internal`)"
       - "traefik.http.services.share.loadbalancer.server.port=80"
-    requires:
-      - mariadb
   
   mariadb:
     restart: unless-stopped
