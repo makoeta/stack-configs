@@ -1,15 +1,20 @@
+version: '3.8'
+
 services:
   projectsend:
     image: lscr.io/linuxserver/projectsend:latest
     container_name: projectsend
+    restart: unless-stopped
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Etc/UTC
+      PUID: 1000
+      PGID: 1000
+      TZ: Europe/Berlin
     volumes:
       - ./config:/config
       - ./data:/data
-    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_started
     networks:
       - traefik_portainer_default
     labels:
@@ -17,16 +22,24 @@ services:
       - "traefik.http.routers.share.entrypoints=web"
       - "traefik.http.routers.share.rule=Host(`share.internal`)"
       - "traefik.http.services.share.loadbalancer.server.port=80"
-  
-  mariadb:
-    restart: unless-stopped
+
+  db:
     image: mariadb:10.5
-    volumes:
-      - /opt/mariadb_data:/var/lib/mysql
+    container_name: projectsend_db
+    restart: unless-stopped
     environment:
-      - MARIADB_ROOT_PASSWORD=password 
-      - MARIADB_DATABASE=projectsend  
-      
+      MYSQL_ROOT_PASSWORD: my_root_password
+      MYSQL_DATABASE: projectsend_db
+      MYSQL_USER: projectsend_user
+      MYSQL_PASSWORD: my_projectsend_password
+    volumes:
+      - ./db_data:/var/lib/mysql
+
+volumes:
+  config:
+  data:
+  db_data:
+
 networks:
   traefik_portainer_default:
     external: true
