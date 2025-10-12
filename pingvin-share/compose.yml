@@ -16,7 +16,7 @@ services:
       - "traefik.http.routers.share.entrypoints=web"
       - "traefik.http.routers.share.rule=Host(`share.internal`)"
       - "traefik.http.services.share.loadbalancer.server.port=3000"
-    command: ["sudo", "touch", "/opt/app/config.yaml"]
+    command: ["sudo", "cat", "/opt/app/config.yaml"]
 
 
 networks:
