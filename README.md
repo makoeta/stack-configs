@@ -17,6 +17,7 @@
 * [netdata](./netdata/)
 * [pingvin-share](./pingvin-share/)
 * [projectsend](./projectsend/)
+* [traefik](./traefik/)
 * [watchtower](./watchtower/)
 
 ___
