@@ -12,6 +12,7 @@
 
 * [adguard](./adguard/)
 * [dashdot](./dashdot/)
+* [flame](./flame/)
 * [forgejo](./forgejo/)
 * [n8n](./n8n/)
 * [netdata](./netdata/)
