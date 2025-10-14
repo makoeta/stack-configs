@@ -10,9 +10,9 @@ services:
     restart: unless-stopped
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.flame.entrypoints=web"
-      - "traefik.http.routers.flame.rule=Host(`flame.internal`)"
-      - "traefik.http.services.flame.loadbalancer.server.port=5005"
+      - "traefik.http.routers.home.entrypoints=web"
+      - "traefik.http.routers.home.rule=Host(`home.internal`)"
+      - "traefik.http.services.home.loadbalancer.server.port=5005"
     networks:
       - traefik_portainer_default
 
