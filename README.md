@@ -16,6 +16,7 @@
 * [n8n](./n8n/)
 * [netdata](./netdata/)
 * [pingvin-share](./pingvin-share/)
+* [portainer](./portainer/)
 * [projectsend](./projectsend/)
 * [traefik](./traefik/)
 * [watchtower](./watchtower/)
