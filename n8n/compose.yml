@@ -22,6 +22,7 @@ services:
       - ./local-files:/files
     networks:
       - traefik_portainer_default
+      - watchtower_default
 
 volumes:
   n8n_data:
@@ -29,4 +30,6 @@ volumes:
 
 networks:
   traefik_portainer_default:
+    external: true
+  watchtower_default:
     external: true
