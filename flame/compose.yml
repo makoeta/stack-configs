@@ -15,7 +15,10 @@ services:
       - "traefik.http.services.home.loadbalancer.server.port=5005"
     networks:
       - traefik_portainer_default
+      - watchtower_default
 
 networks:
   traefik_portainer_default:
+    external: true
+  watchtower_default:
     external: true
