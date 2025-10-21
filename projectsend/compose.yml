@@ -13,6 +13,7 @@ services:
       - /etc/timezone:/etc/timezone:ro #This is for TimeZone
     networks:
       - traefik_portainer_default
+      - watchtower_default
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.share.entrypoints=web"
@@ -33,8 +34,11 @@ services:
     restart: unless-stopped
     networks:
       - traefik_portainer_default
+      - watchtower_default
 
 networks:
   traefik_portainer_default:
     external: true
     driver: bridge
+  watchtower_default:
+    external: true
