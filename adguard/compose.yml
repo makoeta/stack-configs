@@ -23,6 +23,7 @@ services:
     
     networks:
       - traefik_portainer_default
+      - watchtower_default
     labels:
       - "traefik.enable=true"
 
@@ -32,4 +33,6 @@ services:
 
 networks:
   traefik_portainer_default:
+    external: true
+  watchtower_default:
     external: true
