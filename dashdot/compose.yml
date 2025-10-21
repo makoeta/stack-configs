@@ -13,7 +13,10 @@ services:
       - "traefik.http.services.monitor.loadbalancer.server.port=3001"
     networks:
       - traefik_portainer_default
+      - watchtower_default
 
 networks:
   traefik_portainer_default:
+    external: true
+  watchtower_default:
     external: true
