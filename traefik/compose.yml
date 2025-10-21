@@ -24,9 +24,12 @@ services:
       - "traefik.http.services.traefik.loadbalancer.server.port=8080"
     networks:
       - traefik_portainer_default
-
+      - watchtower_default
 
 networks:
   traefik_portainer_default:
     driver: bridge
     external: true
+  watchtower_default:
+    external: true
+    
