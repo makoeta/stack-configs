@@ -7,8 +7,6 @@ services:
       - 6334:6334
       - 6333:6333
     expose:
-      - 6333
-      - 6334
       - 6335
     configs:
       - source: qdrant_config
