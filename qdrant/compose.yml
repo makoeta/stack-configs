@@ -15,9 +15,9 @@ services:
       - ./qdrant_data:/qdrant/storage
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.monitor.entrypoints=web"
-      - "traefik.http.routers.monitor.rule=Host(`dashboard.qdrant.internal`)"
-      - "traefik.http.services.monitor.loadbalancer.server.port=6333"
+      - "traefik.http.routers.dashboard.qdrant.entrypoints=web"
+      - "traefik.http.routers.dashboard.qdrant.rule=Host(`dashboard.qdrant.internal`)"
+      - "traefik.http.services.dashboard.qdrant.loadbalancer.server.port=6333"
     networks:
       - traefik_portainer_default
       - watchtower_default
