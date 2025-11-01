@@ -16,7 +16,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.qdrant.entrypoints=web"
-      - "traefik.http.routers.qdrant.rule=Host(`qdrant.internal`)"
+      - "traefik.http.routers.qdrant.rule=Host(`qdrant.internal`) && PathPrefix(`/`)"
       - "traefik.http.services.qdrant.loadbalancer.server.port=6333"
     networks:
       - traefik_portainer_default
