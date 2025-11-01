@@ -6,7 +6,6 @@ services:
     ports:
       - 6334:6334
     expose:
-      - 6333
       - 6334
       - 6335
     configs:
