@@ -5,7 +5,9 @@ services:
     container_name: qdrant
     ports:
       - 6334:6334
+      - 6333:6333
     expose:
+      - 6333
       - 6334
       - 6335
     configs:
@@ -16,7 +18,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.monitor.entrypoints=web"
-      - "traefik.http.routers.monitor.rule=Host(`qdrant.internal`)"
+      - "traefik.http.routers.monitor.rule=Host(`dashboard.qdrant.internal`)"
       - "traefik.http.services.monitor.loadbalancer.server.port=6333"
     networks:
       - traefik_portainer_default
