@@ -9,8 +9,12 @@ services:
     - http
     image: cr.weaviate.io/semitechnologies/weaviate:1.33.3
     ports:
-    - 8080:8080
     - 50051:50051
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.weaviate.rule=Host(`weaviate.internal`)
+      - traefik.http.routers.weaviate.entrypoints=web
+      - traefik.http.services.weaviate.loadbalancer.server.port=8080
     volumes:
     - weaviate_data:/var/lib/weaviate
     restart: on-failure:0
@@ -19,6 +23,16 @@ services:
       AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
       PERSISTENCE_DATA_PATH: '/var/lib/weaviate'
       CLUSTER_HOSTNAME: 'node1'
+    networks:
+      - traefik_portainer_default
+      - watchtower_default
+
+
+networks:
+  traefik_portainer_default:
+    external: true
+  watchtower_default:
+    external: true
 
 volumes:
   weaviate_data:
